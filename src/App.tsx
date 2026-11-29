@@ -44,12 +44,19 @@ export default function App() {
     setError(null);
     try {
       const client = getPublicClient();
-      const [v, list] = await Promise.all([
-        verifyCore(client),
-        listRecentLaunches(client, (n) => setScanned(n)),
-      ]);
-      setCoreOk(v.match);
-      setCoreBlock(v.block);
+      // Core verification and the launch scan run independently: a failed
+      // verification must never blank the Discover list (it happened once
+      // when a stale route-policy registry made registrar() revert).
+      const v = await verifyCore(client).catch((e: any) => {
+        setCoreOk(false);
+        console.warn('Core verification failed (non-fatal):', e?.shortMessage ?? e?.message);
+        return null;
+      });
+      if (v) {
+        setCoreOk(v.match);
+        setCoreBlock(v.block);
+      }
+      const list = await listRecentLaunches(client, (n) => setScanned(n));
       setLaunches(list);
       const entries = await Promise.all(
         list.map(async (l) => [l.curve, await getTokenPriceWeth(client, l.curve)] as const),

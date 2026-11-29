@@ -22,8 +22,12 @@ export const CORE = {
   launchFactory: '0x35353a2Dab7426EcCAe6f5FB267702a542ab68fA' as Address,
   graduationAdapter: '0xF1A0f23036Aae88EEcecd1D9205Dd78c388fe263' as Address,
   feePolicy: '0x17B44C14F640fD429740FA3220f47a567c62725C' as Address,
-  // 10-minute route-policy registry pinned by the auto-route deployment.
-  routePolicyRegistry: '0xCCa3e38eAa4F00e43599646a75CcA164B97cC4eB' as Address,
+  // Route-policy registry: MUST match what the factory itself reports via
+  // routePolicyRegistry() — the previously pinned address (0xCCa3…)
+  // reverted on registrar(factory). Verified live 2026-11-29:
+  // factory.routePolicyRegistry() = 0xADD644Af3a868Ef4165e04CA5eac280ab5819bE3
+  // and registrar(factory) on it returns 0x0000…0001 (non-zero = bound).
+  routePolicyRegistry: '0xADD644Af3a868Ef4165e04CA5eac280ab5819bE3' as Address,
 } as const;
 
 export const WETH = '0x4200000000000000000000000000000000000006' as Address;
