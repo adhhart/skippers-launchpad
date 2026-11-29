@@ -156,6 +156,10 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-
 
 .notice { font-size: 13px; color: var(--muted); }
 .error { color: var(--danger); font-weight: 600; }
+.thumb {
+  display: block; max-width: 120px; max-height: 120px; margin-top: 8px;
+  border-radius: 10px; border: 1px solid var(--border);
+}
 .empty { text-align: center; padding: 36px 16px; color: var(--muted); }
 .search {
   width: 100%; padding: 10px 14px; border: 1px solid var(--border);

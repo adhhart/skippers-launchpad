@@ -128,3 +128,11 @@ None for the build itself. Open items for the parent/user:
 - The app shows one price per launch (a 0.001 WETH buy quote) — not a full order book or chart.
 - No migration initiation, no LP-position management, no post-graduation pool trading UI (graduated tokens show their canonical pool address only).
 - Bundle is a single 700 kB JS chunk (SDK is large); code-splitting is a possible later optimisation, not a blocker.
+
+## Update 2026-11-29 ~17:38 WIB — Pinata IPFS image upload (commit c5735dc)
+
+- Create token form now offers an **upload-from-device** option next to the image-URL field: `<input type="file" accept="image/*">` (opens the PC file picker / phone gallery), local preview thumbnail, image-only, max 5 MB.
+- **Pinata JWT field** (password input): the user pastes their own free Pinata JWT; it is stored only in the browser's localStorage (`skippers-launchpad:pinata-jwt`), sent only to `api.pinata.cloud`, with a clear-saved-key button. No key is ever written to a file, env, or commit.
+- Upload flow: `pinFileToIPFS` → image CID, then `pinJSONToIPFS` with the same metadata shape as before (`name`, `symbol`, optional `description`, `image: ipfs://<CID>`, `launchpad` tag) → metadata CID. When an image was uploaded, `createLaunch` receives `ipfs://<metadataCID>`; otherwise the previous data-URI metadata behavior is unchanged. Editing name/symbol/description after upload marks the pinned metadata stale (re-upload warning) instead of silently using outdated metadata.
+- Pinata endpoints + browser CORS verified live (preflight allows the `authorization` header); **the live upload path itself is untested** (no JWT existed at build time) — first end-to-end test needs the user's Pinata JWT in a real browser.
+- No Ammora SDK call, contract address, or createLaunch flow changed; no backend, no new dependency. New file: `src/lib/pinata.ts`.
